@@ -19,7 +19,5 @@ class UserTenantConfiguracion(Base):
     permite_cambiar_adquiriente = Column(Boolean, nullable=False, default=False, server_default=false())
     estado_recogido = Column(Boolean, nullable=False, default=True, server_default=true())
     estado_ingreso = Column(Boolean, nullable=False, default=True, server_default=true())
-    invertir_origen_destino = Column(Boolean, nullable=False, default=False, server_default=false())
     bloquear_recaudo = Column(Boolean, nullable=False, default=False, server_default=false())
     bloquear_adquiriente_credito = Column(Boolean, nullable=False, default=False, server_default=false())
-    bloquear_operacion_cliente = Column(Boolean, nullable=False, default=False, server_default=false())

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 
 from pydantic import BaseModel
@@ -39,8 +39,29 @@ class MonitoreoResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class MonitoreoListItemResponse(MonitoreoResponse):
+    ciudad_destino_nombre: Optional[str] = None
+    monitoreo_seguimiento_nombre: Optional[str] = None
+    despacho_numero: Optional[int] = None
+    despacho_numero_rndc: Optional[str] = None
+    despacho_conductor_nombre: Optional[str] = None
+    despacho_conductor_numero_identificacion: Optional[str] = None
+    despacho_conductor_movil: Optional[str] = None
+    despacho_conductor_telefono: Optional[str] = None
+    despacho_conductor_numero_licencia: Optional[str] = None
+    despacho_conductor_categoria_licencia: Optional[str] = None
+    despacho_conductor_fecha_vence_licencia: Optional[date] = None
+    despacho_cliente_nombre: Optional[str] = None
+    despacho_ciudad_origen_nombre: Optional[str] = None
+    despacho_ciudad_destino_nombre: Optional[str] = None
+    vehiculo_satelital_nombre: Optional[str] = None
+    vehiculo_satelital_url: Optional[str] = None
+    vehiculo_satelital_usuario: Optional[str] = None
+    vehiculo_satelital_clave: Optional[str] = None
+
+
 class MonitoreoListResponse(BaseModel):
     total: int
     page: int
     size: int
-    items: list[MonitoreoResponse]
+    items: list[MonitoreoListItemResponse]

@@ -25,10 +25,8 @@ _POR_DEFECTO = {
     "permite_cambiar_adquiriente": False,
     "estado_recogido": True,
     "estado_ingreso": True,
-    "invertir_origen_destino": False,
     "bloquear_recaudo": False,
     "bloquear_adquiriente_credito": False,
-    "bloquear_operacion_cliente": False,
 }
 
 

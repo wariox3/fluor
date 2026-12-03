@@ -14,10 +14,8 @@ class UserTenantConfiguracionActualizarRequest(BaseModel):
     permite_cambiar_adquiriente: bool = False
     estado_recogido: bool = True
     estado_ingreso: bool = True
-    invertir_origen_destino: bool = False
     bloquear_recaudo: bool = False
     bloquear_adquiriente_credito: bool = False
-    bloquear_operacion_cliente: bool = False
 
     @field_validator("codigo_operacion_fk", "codigo_ciudad_origen_fk")
     @classmethod
@@ -44,7 +42,5 @@ class UserTenantConfiguracionResponse(BaseModel):
     permite_cambiar_adquiriente: bool
     estado_recogido: bool
     estado_ingreso: bool
-    invertir_origen_destino: bool
     bloquear_recaudo: bool
     bloquear_adquiriente_credito: bool
-    bloquear_operacion_cliente: bool

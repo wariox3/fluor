@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class MonitoreoDetalleCreateRequest(BaseModel):
@@ -12,6 +12,7 @@ class MonitoreoDetalleCreateRequest(BaseModel):
     enviar_rndc: bool = False
     numero_rndc: Optional[str] = None
     comentario: Optional[str] = None
+    usuario: Optional[str] = Field(None, max_length=25)
 
 
 class MonitoreoDetalleResponse(BaseModel):
@@ -30,8 +31,12 @@ class MonitoreoDetalleResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class MonitoreoDetalleListItemResponse(MonitoreoDetalleResponse):
+    monitoreo_seguimiento_nombre: Optional[str] = None
+
+
 class MonitoreoDetalleListResponse(BaseModel):
     total: int
     page: int
     size: int
-    items: list[MonitoreoDetalleResponse]
+    items: list[MonitoreoDetalleListItemResponse]
