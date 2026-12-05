@@ -80,7 +80,6 @@ class GuiaImpresion:
     relacion_cliente: str = ""
     zona: str = ""
     franja: str = ""
-    numero_factura: str = ""
     servicio_nombre: str = ""
     producto_nombre: str = ""
     empaque_nombre: str = ""
@@ -196,7 +195,6 @@ def _preparar(g: Guia, empresa: EmpresaImpresion, firma: bytes | None, recibe: s
         relacion_cliente=_t(g.relacion_cliente),
         zona=_t(g.codigo_zona_fk),
         franja=_t(g.franja),
-        numero_factura=_t(g.numero_factura),
         servicio_nombre=_t(g.servicio.nombre if g.servicio else ""),
         producto_nombre=_t(g.producto.nombre if g.producto else ""),
         empaque_nombre=_t(g.empaque.nombre if g.empaque else ""),

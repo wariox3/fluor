@@ -370,7 +370,6 @@ class GuiaDetalleResponse(BaseModel):
     codigo_condicion_fk: Optional[int]
     condicion_nombre: Optional[str] = None
     codigo_factura_fk: Optional[int]
-    numero_factura: Optional[int]
 
     documento_cliente: Optional[str]
     documento_cliente_tipo: Optional[str]

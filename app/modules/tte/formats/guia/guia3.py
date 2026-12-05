@@ -190,8 +190,6 @@ class Guia3(FormatoPdf):
         l.rect(151, y + 32, 34, 10)
         l.fuente(6, negrita=True)
         l.celda(150, y + 32, 30, 4, "NÚMERO FACTURA", alinear="C")
-        l.fuente(6)
-        l.celda(145, y + 37, 30, 4, g.numero_factura, alinear="C")
 
         l.rect(185, y + 32, 17, 10)
         l.fuente(6, negrita=True)

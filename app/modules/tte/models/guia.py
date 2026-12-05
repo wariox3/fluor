@@ -162,7 +162,6 @@ class Guia(Base):
     usuario_entrega = Column(String(300), nullable=True)
     empaque_referencia = Column(String(80), nullable=True)
     tipo_liquidacion = Column(String(1), nullable=True, default="K")
-    numero_factura = Column(Integer, nullable=True)
     importado = Column(String(1), nullable=True)
     comentario = Column(String(2000), nullable=True)
     seguimiento = Column(String(30), nullable=True)
