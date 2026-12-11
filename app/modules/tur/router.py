@@ -6,6 +6,7 @@ from .routes import programacion_reporte_respuesta
 from .routes import turno
 from .routes import pedido
 from .routes import pedido_detalle
+from .routes import pedido_detalle_compuesto
 from .routes import consigna
 from .routes import consigna_cliente
 from .routes import factura
@@ -26,6 +27,7 @@ router.include_router(programacion_reporte_respuesta.router,prefix="/programacio
 router.include_router(turno.router,prefix="/turno",tags=["Turno / Turno"])
 router.include_router(pedido.router,prefix="/pedido",tags=["Turno / Pedido"])
 router.include_router(pedido_detalle.router,prefix="/pedido_detalle",tags=["Turno / Pedido Detalle"])
+router.include_router(pedido_detalle_compuesto.router,prefix="/pedido_detalle_compuesto",tags=["Turno / Pedido Detalle Compuesto"])
 router.include_router(consigna.router, prefix="/consigna", tags=["Turno / Consigna"])
 router.include_router(consigna_cliente.router, prefix="/consigna", tags=["Turno / Consigna"])
 router.include_router(factura.router, prefix="/factura", tags=["Turno / Factura"])

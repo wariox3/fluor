@@ -1,0 +1,47 @@
+from sqlalchemy import Boolean, Column, Float, Integer, String, Time
+from app.core.tenant_database import Base
+
+
+class PedidoDetalleCompuesto(Base):
+    __tablename__ = "tur_pedido_detalle_compuesto"
+
+    # En la tabla la PK se llama "id"; se expone con el nombre de holmio
+    codigo_pedido_detalle_compuesto_pk = Column("id", Integer, primary_key=True, index=True)
+    codigo_pedido_detalle_fk = Column(Integer, index=True)
+    codigo_concepto_fk = Column(Integer, nullable=True)
+    codigo_modalidad_fk = Column(String(10))
+    periodo = Column(String(1), nullable=True)
+    dia_desde = Column(Integer, default=1)
+    dia_hasta = Column(Integer, default=1)
+    dias_reales = Column(Boolean, default=False)
+    hora_desde = Column(Time, nullable=True)
+    hora_hasta = Column(Time, nullable=True)
+    dias = Column(Integer, default=0)
+    horas_unidad = Column(Float, nullable=True, default=0.0)
+    horas_diurnas_unidad = Column(Float, nullable=True, default=0.0)
+    horas_nocturnas_unidad = Column(Float, nullable=True, default=0.0)
+    horas = Column(Integer, default=0)
+    horas_diurnas = Column(Integer, default=0)
+    horas_nocturnas = Column(Integer, default=0)
+    cantidad = Column(Integer, default=0)
+    vr_precio_ajustado = Column(Float, default=0.0)
+    vr_precio_minimo = Column(Float, default=0.0)
+    vr_precio = Column(Float, default=0.0)
+    vr_subtotal = Column(Float, default=0.0)
+    vr_iva = Column(Float, default=0.0)
+    vr_base_iva = Column(Float, default=0.0)
+    vr_total = Column(Float, default=0.0)
+    porcentaje_iva = Column(Float, default=0.0)
+    lunes = Column(Boolean, default=False)
+    martes = Column(Boolean, default=False)
+    miercoles = Column(Boolean, default=False)
+    jueves = Column(Boolean, default=False)
+    viernes = Column(Boolean, default=False)
+    sabado = Column(Boolean, default=False)
+    domingo = Column(Boolean, default=False)
+    festivo = Column(Boolean, default=False)
+    dia_31 = Column(Boolean, default=False)
+    detalle = Column(String(300), nullable=True)
+    cortesia = Column(Boolean, default=False)
+    horario = Column(String(300), nullable=True)
+    compuesto = Column(Boolean, default=False)
