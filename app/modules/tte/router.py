@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from .routes import guia, ciudad, novedad, novedad_tipo, monitoreo, monitoreo_detalle, monitoreo_seguimiento, seguimiento, producto, empaque, servicio, cliente_condicion, guia_tipo, operacion, zona, despacho, despacho_detalle, tercero_producto, tercero_operacion, destinatario, condicion, precio_detalle, condicion_flete, condicion_manejo, recibo, movil
+from .routes import guia, ciudad, novedad, novedad_tipo, monitoreo, monitoreo_detalle, monitoreo_seguimiento, seguimiento, producto, empaque, servicio, cliente_condicion, guia_tipo, operacion, zona, despacho, despacho_detalle, tercero_producto, tercero_operacion, destinatario, condicion, precio_detalle, condicion_flete, condicion_manejo, recibo, movil, conductor, vehiculo, marca, linea, color, aseguradora, tipo_combustible, tipo_carroceria, satelital
 
 router = APIRouter(
     prefix="/tte"
@@ -31,3 +31,12 @@ router.include_router(condicion_flete.router,prefix="/condicion-flete",tags=["Tr
 router.include_router(condicion_manejo.router,prefix="/condicion-manejo",tags=["Transporte y Logística / Condición Manejo"])
 router.include_router(recibo.router,prefix="/recibo",tags=["Transporte y Logística / Recibo"])
 router.include_router(movil.router,prefix="/movil",tags=["Transporte y Logística / Móvil"])
+router.include_router(conductor.router,prefix="/conductor",tags=["Transporte y Logística / Conductor"])
+router.include_router(vehiculo.router,prefix="/vehiculo",tags=["Transporte y Logística / Vehículo"])
+router.include_router(marca.router,prefix="/marca",tags=["Transporte y Logística / Marca"])
+router.include_router(linea.router,prefix="/linea",tags=["Transporte y Logística / Línea"])
+router.include_router(color.router,prefix="/color",tags=["Transporte y Logística / Color"])
+router.include_router(aseguradora.router,prefix="/aseguradora",tags=["Transporte y Logística / Aseguradora"])
+router.include_router(tipo_combustible.router,prefix="/tipo-combustible",tags=["Transporte y Logística / Tipo Combustible"])
+router.include_router(tipo_carroceria.router,prefix="/tipo-carroceria",tags=["Transporte y Logística / Tipo Carrocería"])
+router.include_router(satelital.router,prefix="/satelital",tags=["Transporte y Logística / Satelital"])

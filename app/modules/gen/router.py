@@ -15,6 +15,7 @@ from .routes import configuracion
 from .routes import tipo_persona
 from .routes import regimen
 from .routes import log_accion
+from .routes import estado_civil
 
 router = APIRouter(
     prefix="/gen"
@@ -36,3 +37,4 @@ router.include_router(configuracion.router,prefix="/configuracion", tags=["Gener
 router.include_router(tipo_persona.router,prefix="/tipo-persona", tags=["General / Tipo Persona"])
 router.include_router(regimen.router,prefix="/regimen", tags=["General / Regimen"])
 router.include_router(log_accion.router,prefix="/log-accion", tags=["General / Log Accion"])
+router.include_router(estado_civil.router,prefix="/estado-civil", tags=["General / Estado Civil"])

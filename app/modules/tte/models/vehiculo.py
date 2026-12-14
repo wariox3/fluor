@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Boolean, Column, Date, Integer, String
 from app.core.tenant_database import Base
 
 
@@ -6,7 +6,41 @@ class Vehiculo(Base):
     __tablename__ = "tte_vehiculo"
 
     codigo_vehiculo_pk = Column(String(20), primary_key=True, index=True)
+    codigo_poseedor_fk = Column(Integer, nullable=True)
+    codigo_propietario_fk = Column(Integer, nullable=True)
+    codigo_aseguradora_fk = Column(Integer, nullable=True)
+    codigo_color_fk = Column(String(20), nullable=True)
+    codigo_marca_fk = Column(String(20), nullable=True)
+    codigo_linea_fk = Column(String(20), nullable=True)
+    codigo_tipo_combustible_fk = Column(String(20), nullable=True)
+    codigo_tipo_carroceria_fk = Column(String(20), nullable=True)
     placa = Column(String(10), nullable=True)
+    placa_remolque = Column(String(10), nullable=True)
+    modelo = Column(Integer, nullable=True)
+    modelo_repotenciado = Column(Integer, nullable=True)
+    motor = Column(String(50), nullable=True)
+    numero_ejes = Column(Integer, nullable=True)
+    chasis = Column(String(50), nullable=True)
+    serie = Column(String(50), nullable=True)
+    peso_vacio = Column(Integer, nullable=True, default=0)
+    peso_bruto_vehicular = Column(Integer, nullable=False, default=0)
+    capacidad = Column(Integer, nullable=True, default=0)
+    ancho = Column(Integer, nullable=True)
+    largo = Column(Integer, nullable=True)
+    alto = Column(Integer, nullable=True)
+    celular = Column(String(30), nullable=True)
+    registro_nacional_carga = Column(String(50), nullable=True)
+    configuracion = Column(String(20), nullable=True)
+    numero_poliza = Column(String(30), nullable=True)
+    fecha_vence_poliza = Column(Date, nullable=True)
+    numero_tecnicomecanica = Column(String(100), nullable=True)
+    fecha_vence_tecnicomecanica = Column(Date, nullable=True)
+    fecha = Column(Date, nullable=True)
     codigo_satelital_fk = Column(Integer, nullable=True)
     usuario_satelital = Column(String(50), nullable=True)
     clave_satelital = Column(String(50), nullable=True)
+    comentario = Column(String(2000), nullable=True)
+    remolque = Column(Boolean, nullable=True, default=False)
+    propio = Column(Boolean, nullable=False, default=False)
+    estado_inactivo = Column(Boolean, nullable=True, default=False)
+    estado_revisado = Column(Boolean, nullable=True, default=False)
