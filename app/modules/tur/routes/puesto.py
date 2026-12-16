@@ -5,6 +5,7 @@ from typing import Optional
 from app.core.tenant_database import get_tenant_db
 from app.core.security import get_current_user
 from app.modules.tur.models.puesto import Puesto
+from app.modules.tur.models.operacion import TurOperacion
 from app.modules.tur.schemas.puesto import PuestoListResponse
 
 router = APIRouter()
@@ -23,6 +24,9 @@ def lista(
         joinedload(Puesto.subzona_rel),
         joinedload(Puesto.area_rel),
         joinedload(Puesto.subarea_rel),
+        joinedload(Puesto.tercero_rel),
+        joinedload(Puesto.operacion_rel).joinedload(TurOperacion.proyecto_rel),
+        joinedload(Puesto.coordinador_rel),
     )
     if puesto_id:
         query = query.filter(Puesto.codigo_puesto_pk == puesto_id)

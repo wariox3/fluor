@@ -11,3 +11,6 @@ from .area import TurArea
 from .subarea import TurSubarea
 from .sector import Sector
 from .festivo import Festivo
+from .proyecto import TurProyecto
+from .operacion import TurOperacion
+from .coordinador import TurCoordinador
