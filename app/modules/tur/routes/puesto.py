@@ -20,6 +20,7 @@ def lista(
     current_user: dict = Depends(get_current_user),
 ):
     query = db.query(Puesto).options(
+        joinedload(Puesto.ciudad_rel),
         joinedload(Puesto.zona_rel),
         joinedload(Puesto.subzona_rel),
         joinedload(Puesto.area_rel),

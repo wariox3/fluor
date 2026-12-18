@@ -1,6 +1,7 @@
-from sqlalchemy import Column, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 from app.core.tenant_database import Base
+from app.modules.gen.models.ciudad import Ciudad
 
 
 class Puesto(Base):
@@ -9,6 +10,13 @@ class Puesto(Base):
     codigo_puesto_pk = Column(Integer, primary_key=True, index=True)
     nombre = Column(String(300))
     nombre_corto = Column(String(300))
+    direccion = Column(String(80), nullable=True)
+    telefono = Column(String(30), nullable=True)
+    celular = Column(String(30), nullable=True)
+    latitud = Column(Float, nullable=True)
+    longitud = Column(Float, nullable=True)
+    reinversion = Column(Boolean, nullable=False, default=False)
+    codigo_ciudad_fk = Column(Integer, ForeignKey("gen_ciudad.codigo_ciudad_pk"), nullable=True)
     codigo_zona_fk = Column(String(20), ForeignKey("tur_zona.codigo_zona_pk"), nullable=True)
     codigo_subzona_fk = Column(String(20), ForeignKey("tur_subzona.codigo_subzona_pk"), nullable=True)
     codigo_area_fk = Column(String(20), ForeignKey("tur_area.codigo_area_pk"), nullable=True)
@@ -17,6 +25,7 @@ class Puesto(Base):
     codigo_operacion_fk = Column(Integer, ForeignKey("tur_operacion.codigo_operacion_pk"), nullable=True)
     codigo_coordinador_fk = Column(String(20), ForeignKey("tur_coordinador.codigo_coordinador_pk"), nullable=True)
 
+    ciudad_rel = relationship(Ciudad, foreign_keys=[codigo_ciudad_fk])
     zona_rel = relationship("TurZona", foreign_keys=[codigo_zona_fk])
     subzona_rel = relationship("TurSubzona", foreign_keys=[codigo_subzona_fk])
     area_rel = relationship("TurArea", foreign_keys=[codigo_area_fk])
@@ -24,6 +33,10 @@ class Puesto(Base):
     tercero_rel = relationship("Tercero", foreign_keys=[codigo_tercero_fk])
     operacion_rel = relationship("TurOperacion", foreign_keys=[codigo_operacion_fk])
     coordinador_rel = relationship("TurCoordinador", foreign_keys=[codigo_coordinador_fk])
+
+    @property
+    def ciudad_nombre(self) -> str | None:
+        return self.ciudad_rel.nombre if self.ciudad_rel else None
 
     @property
     def zona_nombre(self) -> str | None:

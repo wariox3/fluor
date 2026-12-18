@@ -6,6 +6,13 @@ class PuestoResponse(BaseModel):
     codigo_puesto_pk: int
     nombre: Optional[str]
     nombre_corto: Optional[str]
+    direccion: Optional[str]
+    telefono: Optional[str]
+    celular: Optional[str]
+    latitud: Optional[float]
+    longitud: Optional[float]
+    reinversion: Optional[bool]
+    ciudad_nombre: Optional[str]
     zona_nombre: Optional[str]
     subzona_nombre: Optional[str]
     area_nombre: Optional[str]
