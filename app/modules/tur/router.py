@@ -15,6 +15,7 @@ from .routes import subzona
 from .routes import puesto
 from .routes import area
 from .routes import subarea
+from .routes import proyecto
 
 router = APIRouter(
     prefix="/tur"
@@ -36,3 +37,4 @@ router.include_router(subzona.router, prefix="/subzona", tags=["Turno / Subzona"
 router.include_router(puesto.router, prefix="/puesto", tags=["Turno / Puesto"])
 router.include_router(area.router, prefix="/area", tags=["Turno / Area"])
 router.include_router(subarea.router, prefix="/subarea", tags=["Turno / Subarea"])
+router.include_router(proyecto.router, prefix="/proyecto", tags=["Turno / Proyecto"])
