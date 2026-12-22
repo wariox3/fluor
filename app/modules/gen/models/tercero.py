@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, false, true
+from sqlalchemy import Column, Date, Integer, String, Boolean, ForeignKey, false, true
 from sqlalchemy.ext.hybrid import hybrid_property
 from app.core.tenant_database import Base
 from sqlalchemy.orm import relationship
@@ -32,6 +32,8 @@ class Tercero(Base):
     direccion = Column(String)
     telefono = Column(String)
     correo = Column(String)
+    correo_factura_electronica = Column(String(1000), nullable=True)
+    fecha_ingreso = Column(Date, nullable=True)
     critico = Column(Boolean)
     cliente = Column(Boolean)
     proveedor = Column(Boolean)

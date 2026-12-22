@@ -58,6 +58,19 @@ def fmt_cantidad(v) -> str:
     return str(int(v)) if v.is_integer() else str(v)
 
 
+# Pesos de la DIAN para el dígito de verificación, desde el último dígito del número
+_PESOS_DV = (3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71)
+
+
+def calcular_digito_verificacion(numero: str | None) -> str | None:
+    """Dígito de verificación (módulo 11) de una identificación; None si no es numérica o pasa de 15 dígitos."""
+    numero = (numero or "").strip()
+    if not (numero.isascii() and numero.isdigit()) or len(numero) > len(_PESOS_DV):
+        return None
+    residuo = sum(int(digito) * peso for digito, peso in zip(reversed(numero), _PESOS_DV)) % 11
+    return str(residuo if residuo < 2 else 11 - residuo)
+
+
 def frontend_url(origin: str | None) -> str:
     """URL base del frontend que hizo la petición, para armar enlaces de correo.
 

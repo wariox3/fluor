@@ -5,7 +5,7 @@ from typing import Optional
 from app.core.tenant_database import get_tenant_db
 from app.core.security import get_current_user
 from app.core.rate_limit import limiter
-from app.core.utils import Filtro, ListaConfig, exportar_excel, paginar
+from app.core.utils import Filtro, ListaConfig, ahora_local, calcular_digito_verificacion, exportar_excel, paginar
 from app.modules.gen.models.asesor import Asesor
 from app.modules.gen.models.ciudad import Ciudad
 from app.modules.gen.models.identificacion import Identificacion
@@ -47,10 +47,14 @@ def nuevo(payload: TerceroCreateRequest, db: Session = Depends(get_tenant_db), c
         raise HTTPException(status_code=422, detail="Debe enviar nombre_corto o nombres y apellidos")
 
     datos = payload.model_dump(exclude={"nombre_corto"})
+    # La facturación electrónica usa el DV y el correo de facturación: si no llegan, se completan
+    datos["digito_verificacion"] = datos["digito_verificacion"] or calcular_digito_verificacion(payload.numero_identificacion)
+    datos["correo_factura_electronica"] = datos["correo_factura_electronica"] or payload.correo
     tercero = Tercero(
         **datos,
         nombre_corto=nombre_corto.strip(),
         estado_inactivo=False,
+        fecha_ingreso=ahora_local().date(),
         usuario=current_user["sub"],
     )
 

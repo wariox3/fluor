@@ -1,3 +1,4 @@
+from datetime import date
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 
@@ -21,6 +22,7 @@ class TerceroCreateRequest(BaseModel):
     telefono: Optional[str] = Field(None, max_length=30)
     celular: Optional[str] = Field(None, max_length=30)
     correo: Optional[str] = Field(None, max_length=1000)
+    correo_factura_electronica: Optional[str] = Field(None, max_length=1000)
     codigo_asesor_fk: Optional[int] = None
     codigo_condicion_fk: Optional[int] = None
     codigo_operacion_fk: Optional[str] = Field(None, max_length=20)
@@ -77,6 +79,8 @@ class TerceroResponse(BaseModel):
 class TerceroDetalleResponse(TerceroResponse):
     codigo_identificacion_fk: Optional[str] = None
     digito_verificacion: Optional[str] = None
+    correo_factura_electronica: Optional[str] = None
+    fecha_ingreso: Optional[date] = None
     nombre_extendido: Optional[str] = None
     codigo_tipo_persona_fk: Optional[str] = None
     tipo_persona_nombre: Optional[str] = None
