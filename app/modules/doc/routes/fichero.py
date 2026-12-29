@@ -1,3 +1,4 @@
+import logging
 import magic
 import re
 from datetime import datetime
@@ -25,6 +26,7 @@ ALLOWED_MIME_TYPES = {
 }
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 @router.get("/lista", response_model=FicheroListResponse)
 def lista(page: int = 1, size: int = 50, db: Session = Depends(get_tenant_db), current_user: dict = Depends(get_current_user)):
@@ -75,7 +77,11 @@ def descargar_url(fichero_id: int, db: Session = Depends(get_tenant_db), current
         raise HTTPException(status_code=404, detail="Fichero no encontrado")
     directorio = {"F": "firma", "I": "imagen", "G": "fichero"}.get(fichero.codigo_fichero_tipo_fk, "fichero")
     ruta = f"{fichero.directorio_base}/{directorio}/{fichero.codigo_fichero_pk}.{fichero.extension}"
-    url = b2_client.get_download_url(ruta)
+    try:
+        url = b2_client.get_download_url(ruta)
+    except Exception:
+        logger.exception("Error obteniendo la URL de descarga del fichero %s", fichero_id)
+        raise HTTPException(status_code=502, detail="Error al obtener la URL de descarga desde el almacenamiento")
     return {"url": url}
 
 

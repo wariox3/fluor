@@ -5,6 +5,7 @@ from app.core.config import B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_NAME
 import base64
 import threading
 import time
+from urllib.parse import quote
 
 logger = logging.getLogger(__name__)
 
@@ -12,6 +13,7 @@ logger = logging.getLogger(__name__)
 # (guía "Integration Checklist" de Backblaze). 400/403/404 son errores de datos, permisos o cuota.
 REINTENTABLES = {401, 408, 429, 500, 503}
 MAX_ESPERA_REINTENTO = 5  # segundos
+DURACION_URL_DESCARGA = 300  # segundos de validez de la URL de un archivo
 
 
 class BackblazeB2:
@@ -133,8 +135,29 @@ class BackblazeB2:
         return response.content, content_type
 
     def get_download_url(self, file_path: str) -> str:
-        self._ensure_authorized()
-        return f"{self._download_url}/file/{B2_BUCKET_NAME}/{file_path}?Authorization={self._auth_token}"
+        """URL temporal que solo sirve para este archivo.
+
+        Usa una autorización propia de la descarga y nunca el token de la cuenta, que da acceso a
+        todo lo que permita la application key. La key necesita la capacidad shareFiles.
+        """
+        for intento in range(2):
+            self._ensure_authorized()
+            response = httpx.post(
+                f"{self._api_url}/b2api/v3/b2_get_download_authorization",
+                headers={"Authorization": self._auth_token},
+                json={
+                    "bucketId": self._get_bucket_id(),
+                    "fileNamePrefix": file_path,
+                    "validDurationInSeconds": DURACION_URL_DESCARGA,
+                },
+                timeout=15,
+            )
+            if response.status_code != 401 or intento:
+                break
+            self._invalidar_autorizacion()
+        response.raise_for_status()
+        token = quote(response.json()["authorizationToken"], safe="")
+        return f"{self._download_url}/file/{B2_BUCKET_NAME}/{quote(file_path)}?Authorization={token}"
 
 
 b2_client = BackblazeB2()

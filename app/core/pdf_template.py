@@ -54,8 +54,12 @@ def _render_pdf_bytes(html: str) -> bytes:
     weasyprint aquí dentro para que el proceso padre nunca cargue Pango/cairo.
     """
     from weasyprint import HTML
+    from weasyprint.urls import URLFetcher
 
-    return HTML(string=html).write_pdf()
+    # El HTML lo editan los usuarios: solo se admiten recursos incrustados (data:). Con file:// o
+    # http:// un formato podría leer archivos del servidor o consultar servicios internos.
+    fetcher = URLFetcher(allowed_protocols=("data",))
+    return HTML(string=html, url_fetcher=fetcher).write_pdf()
 
 
 def _reemplazar_etiquetas(texto: str, datos: dict) -> str:

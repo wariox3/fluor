@@ -4,7 +4,7 @@ from sqlalchemy import func
 from datetime import date
 from typing import Optional
 from app.core.master_database import get_master_db
-from app.core.security import get_current_user, get_current_user_from_token
+from app.core.security import get_current_user_from_token, require_admin
 from app.modules.mas.models.credito_solicitud import CreditoSolicitud
 from app.modules.mas.schemas.credito_solicitud import (
     CreditoSolicitudListResponse,
@@ -24,8 +24,9 @@ def lista(
     estado: Optional[str] = None,
     usuario_id: Optional[int] = None,
     db: Session = Depends(get_master_db),
-    current_user: dict = Depends(get_current_user),
+    _: dict = Depends(require_admin),
 ):
+    """Solicitudes de todos los usuarios. Solo para administradores; cada usuario ve las suyas en /lista-portal."""
     query = db.query(CreditoSolicitud)
     if estado:
         query = query.filter(CreditoSolicitud.estado == estado)
@@ -56,10 +57,12 @@ def lista_portal(
 def detalle(
     id: int,
     db: Session = Depends(get_master_db),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(get_current_user_from_token),
 ):
     solicitud = db.query(CreditoSolicitud).filter(CreditoSolicitud.codigo_credito_solicitud_pk == id).first()
-    if not solicitud:
+    # Mismo 404 si no existe o es de otro usuario: no revela solicitudes ajenas
+    es_admin = current_user.get("role") == "admin"
+    if not solicitud or (not es_admin and solicitud.usuario_id != int(current_user["sub"])):
         raise HTTPException(status_code=404, detail="Solicitud no encontrada")
     return solicitud
 
