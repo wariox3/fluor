@@ -45,6 +45,7 @@ from app.modules.crm.router import router as crm_router
 from app.modules.car.router import router as car_router
 from app.modules.auth.router import router as auth_router
 from app.modules.mas.router import router as mas_router
+from app.modules.per.router import router as per_router
 from app.modules.seg.router import router as seg_router
 
 setup_logging()
@@ -110,6 +111,7 @@ app.include_router(crm_router)
 app.include_router(car_router)
 app.include_router(auth_router)
 app.include_router(mas_router)
+app.include_router(per_router)
 app.include_router(seg_router)
 
 

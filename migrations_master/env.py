@@ -29,6 +29,7 @@ from app.modules.mas.models.pais import Pais
 from app.modules.mas.models.estado import Estado
 from app.modules.mas.models.ciudad import Ciudad
 from app.modules.mas.models.identificacion import Identificacion
+from app.modules.per.models.perfil import Perfil
 
 # Alembic Config
 config = context.config

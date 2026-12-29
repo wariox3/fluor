@@ -77,6 +77,7 @@ API multi-tenant para un ERP empresarial, construida con **FastAPI**, **SQLAlche
 | `/crm`  | **crm** | CRM: gestión de negocios/deals | Tenant |
 | `/car`  | **car** | Cartera (cuentas por cobrar) | Tenant |
 | `/mas`  | **mas** | Vertical master: datos cross-tenant (p. ej. `credito_solicitud`) | **Solo Master** |
+| `/per`  | **per** | Persona: perfil del usuario, sin depender de una empresa | **Solo Master** |
 
 ---
 
