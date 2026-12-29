@@ -88,6 +88,9 @@ como_fluor .venv/bin/pip install -r requirements.txt
 echo ">> Aplicando migraciones..."
 como_fluor .venv/bin/alembic upgrade head
 
+echo ">> Cargando catálogos..."
+como_fluor .venv/bin/python -m app.modules.mas.cargar_catalogos
+
 echo ">> Reiniciando servicio..."
 systemctl restart "$SERVICE"
 
@@ -196,8 +199,9 @@ Salida de una actualización correcta:
 4. **Cambia el código** a `origin/main` (`git checkout`).
 5. **Instala dependencias** (`pip install -r requirements.txt`).
 6. **Aplica migraciones** de la Master DB (`alembic upgrade head`).
-7. **Reinicia el servicio** (`systemctl restart fluor`).
-8. **Verifica** que `/health` responda. Reintenta cada 5 segundos durante 1 minuto, porque los workers tardan en arrancar.
+7. **Carga los catálogos** de la Master DB (`python -m app.modules.mas.cargar_catalogos`).
+8. **Reinicia el servicio** (`systemctl restart fluor`).
+9. **Verifica** que `/health` responda. Reintenta cada 5 segundos durante 1 minuto, porque los workers tardan en arrancar.
 
 Aunque el script corre como root, `git`, `pip` y `alembic` se ejecutan como el usuario `fluor` (`sudo -u fluor`). Así los archivos de `/opt/fluor` siguen perteneciendo a `fluor` y git no rechaza el repositorio por ser de otro usuario. Solo el reinicio del servicio se hace como root.
 

@@ -25,6 +25,10 @@ from app.modules.mas.models.invitacion import Invitacion
 from app.modules.mas.models.credito_solicitud import CreditoSolicitud
 from app.modules.mas.models.configuracion import Configuracion
 from app.modules.mas.models.tenant_despacho import TenantDespacho
+from app.modules.mas.models.pais import Pais
+from app.modules.mas.models.estado import Estado
+from app.modules.mas.models.ciudad import Ciudad
+from app.modules.mas.models.identificacion import Identificacion
 
 # Alembic Config
 config = context.config

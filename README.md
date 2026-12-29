@@ -163,11 +163,16 @@ Alembic está configurado **únicamente para la Master DB** (`migrations_master/
 # Aplicar migraciones a la Master DB
 alembic -c alembic.ini upgrade head
 
+# Cargar o actualizar los catálogos de la Master DB (países, estados, ciudades, identificaciones)
+python -m app.modules.mas.cargar_catalogos
+
 # Generar una nueva migración (tras modificar modelos de la Master DB)
 alembic -c alembic.ini revision --autogenerate -m "descripcion_del_cambio"
 ```
 
 > Al añadir modelos a la Master DB, recuerda importarlos en `migrations_master/env.py`.
+
+> Los catálogos se editan en `app/modules/mas/catalogos/*.json`. La carga crea o actualiza por `id`, no borra y se puede repetir. Los `id` son los mismos de `general/catalogos` en torio: no los reasignes.
 
 ---
 

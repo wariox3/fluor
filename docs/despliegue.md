@@ -350,8 +350,14 @@ Las cookies de sesión se emiten con `Secure` y `SameSite=None`, así que **HTTP
    cd /opt/fluor && sudo -u fluor .venv/bin/alembic upgrade head
    ```
 
-4. Arranca el servicio: `sudo systemctl start fluor`.
-5. Verifica: `curl -fsS https://api.semanticaapi.com.co/health` → `{"status":"ok","database":"ok"}`.
+4. Carga los catálogos (países, estados, ciudades e identificaciones):
+
+   ```bash
+   cd /opt/fluor && sudo -u fluor .venv/bin/python -m app.modules.mas.cargar_catalogos
+   ```
+
+5. Arranca el servicio: `sudo systemctl start fluor`.
+6. Verifica: `curl -fsS https://api.semanticaapi.com.co/health` → `{"status":"ok","database":"ok"}`.
 
 > Ejecuta siempre `alembic upgrade head` **antes** de arrancar la app. Al iniciar, la app ejecuta `create_all()` sobre la Master DB, que crea las tablas que falten pero no las registra en Alembic; si arranca primero, las migraciones posteriores pueden fallar porque la tabla ya existe.
 
@@ -390,8 +396,9 @@ git -c advice.detachedHead=false checkout --detach "$REF"
 # 3. Comprobación: la app importa sin errores
 .venv/bin/python -c "import app.main"
 
-# 4. Migraciones
+# 4. Migraciones y catálogos
 .venv/bin/alembic upgrade head
+.venv/bin/python -m app.modules.mas.cargar_catalogos
 
 # 5. Reiniciar y verificar
 sudo systemctl restart fluor

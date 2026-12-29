@@ -1,0 +1,14 @@
+{
+  "model": "Identificacion",
+  "data": [
+    {"id": 1, "nombre": "Registro civil de nacimiento", "abreviatura": "RC", "codigo": "11", "orden": 3, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 2, "nombre": "Tarjeta de identidad", "abreviatura": "TI", "codigo": "12", "orden": 4, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 3, "nombre": "Cédula de ciudadanía", "abreviatura": "CC", "codigo": "13", "orden": 2, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 4, "nombre": "Tarjeta de extranjería", "abreviatura": "TE", "codigo": "21", "orden": 5, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 5, "nombre": "Cédula de extranjería", "abreviatura": "CE", "codigo": "22", "orden": 6, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 6, "nombre": "Número de identificación tributaria", "abreviatura": "NIT", "codigo": "31", "orden": 1, "tipo_persona_id": 1, "pais_id": 46},
+    {"id": 7, "nombre": "Pasaporte", "abreviatura": "PA", "codigo": "41", "orden": 7, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 8, "nombre": "Documento de identificación extranjero", "abreviatura": "TDE", "codigo": "42", "orden": 8, "tipo_persona_id": 2, "pais_id": 46},
+    {"id": 9, "nombre": "NIT de otro país", "abreviatura": "SI", "codigo": "50", "orden": 9, "tipo_persona_id": 1, "pais_id": 46}
+  ]
+}

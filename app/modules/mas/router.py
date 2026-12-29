@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from .routes import credito_solicitud, configuracion, tenant, notificacion, user_tenant, user_tenant_configuracion, invitacion, tenant_despacho
+from .routes import credito_solicitud, configuracion, tenant, notificacion, user_tenant, user_tenant_configuracion, invitacion, tenant_despacho, pais, estado, ciudad, identificacion
 
 router = APIRouter(
     prefix="/mas",
@@ -14,3 +14,7 @@ router.include_router(user_tenant.router, prefix="/user-tenant", tags=["Master /
 router.include_router(user_tenant_configuracion.router, prefix="/user-tenant-configuracion", tags=["Master / User Tenant Configuracion"])
 router.include_router(invitacion.router, prefix="/invitacion", tags=["Master / Invitacion"])
 router.include_router(tenant_despacho.router, prefix="/tenant-despacho", tags=["Master / Tenant Despacho"])
+router.include_router(pais.router, prefix="/pais", tags=["Master / Pais"])
+router.include_router(estado.router, prefix="/estado", tags=["Master / Estado"])
+router.include_router(ciudad.router, prefix="/ciudad", tags=["Master / Ciudad"])
+router.include_router(identificacion.router, prefix="/identificacion", tags=["Master / Identificacion"])
